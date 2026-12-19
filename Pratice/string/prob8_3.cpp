@@ -1,44 +1,83 @@
-#include <cctype>
-#include <iostream>
-#include <cstring>
+/*
+    Viết chương trình chuẩn hóa câu theo dạng họ tên, biết rằng:
+    
+    Các tiếng trong câu cách nhau một khoảng trắng
+    Đầu câu và cuối câu không có khoảng trắng; (lưu ý)
+    Ký tự đầu tiên của mỗi tiếng viết hoa, các ký tự còn lại viết thường.
+    Input:
+    
+    - Chuỗi s:     Nguyen     VAN     AN
+    
+    Output:
+    
+    - Chuỗi s đã chuẩn hóa: Nguyen Van An
+ */
 
+#include <cstring>
+#include <iostream>
 using namespace std;
 #define MAX 300
 
-void Output(char* s);
+void XuatChuoi(char *s);
+void XoaKhoangTrangDau(char *s);
+void XoaKhoangTrangCuoi(char *s);
+void XoaKhoangTrangOGiua(char *s);
+void Xuat(char *s);
 
-int main() {
-    char s[MAX];
+int main(){
+    char *s = new char[MAX];
     cin.getline(s, MAX);
-    Output(s);
+
+    XoaKhoangTrangDau(s);
+    XoaKhoangTrangCuoi(s);
+    XoaKhoangTrangOGiua(s);
+    Xuat(s);
+
+    delete[] s;
+    s=nullptr;
     return 0;
 }
 
-void Output(char* s) {
-    int str_len = strlen(s);
-    char result[MAX];
-    int k = 0; // Chỉ số riêng cho mảng result
+void XoaKhoangTrangDau(char *s){
+    while(s[0]==' '){
+        for(int i=0;s[i]!='\0';i++) s[i]=s[i+1];
+    }
+}
 
-    for (int i = 0; i < str_len; i++) {
-        if (s[i] == ' ') continue;
+void XoaKhoangTrangCuoi(char *s){
+    int n = strlen(s);
+    while(s[n-1]==' '&& n>0){
+        s[n]='\0';
+        n--;
+    }
+}
 
-        if (i == 0 || s[i - 1] == ' ') {
-            result[k++] = toupper(s[i]); // Dùng dấu = và tăng k
-        } else {
-            result[k++] = tolower(s[i]);
-        }
+void XoaKhoangTrangOGiua(char *s){
+    int w=0;
+    char *s1 = new char[MAX];
 
-        // Sửa i+i thành i+1
-        if ((i + 1 < str_len) && (s[i + 1] == ' ')) {
-            result[k++] = ' ';
+    for(int i=0; s[i]!='\0'; i++){
+        if(s[i]!=' '){
+            s1[w]=s[i];
+            w++;
+        }else{
+            if(s1[w-1]!=' ' && w>0){
+                s1[w]=' ';
+                w++;
+            }
         }
     }
+    strcpy(s, s1);
 
-    // Xóa dấu cách thừa ở cuối (nếu chuỗi gốc có dấu cách ở cuối)
-    if (k > 0 && result[k - 1] == ' ') {
-        k--;
+    delete[] s1;
+    s1=nullptr;
+}
+
+void Xuat(char *s){
+    s[0]=toupper(s[0]);
+    for(int i=1; s[i]!='\0';i++){
+        if(s[i-1]==' ') s[i]=toupper(s[i]);
+        else s[i]=tolower(s[i]);
     }
-
-    result[k] = '\0'; // Bắt buộc thêm ký tự kết thúc chuỗi
-    cout << result;
+    puts(s);
 }

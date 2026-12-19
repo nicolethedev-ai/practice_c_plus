@@ -42,20 +42,12 @@ void GomMang(int *a, int *b, int *&c, int na, int nb, int &nc){
 }
 
 void TachMang(int *c, int *&d, int *&e, int nc, int &nd, int &ne){
-    int mid = nc/2;
-    d=new int[mid];
-    e=new int[mid];
-
-    int k=0; // đánh dấu độ dài
+    d=new int[nd];
+    e=new int[ne];
 
     for(int i=0;i<nc;i++){
-        if(k<mid) {
-            d[nd++]=c[i];
-        }
-        if(k>=mid){
-            e[ne++]=c[k];
-        }
-        k++;
+        if(c[i]%2==0) d[nd++]=c[i];
+        else e[ne++]=c[i];
     }
 }
 
