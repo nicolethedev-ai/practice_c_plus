@@ -70,11 +70,11 @@ void StringReverse(char st[]){
     }
 
     int p = 0;
-        for (int i = soTu - 1; i >= 0; i--) {
-            // Chép toàn bộ ký tự của ds[i] vào st
-            for (int j = 0; ds[i][j] != '\0'; j++) {
-                st[p++] = ds[i][j];
-            }
+    for (int i = soTu - 1; i >= 0; i--) {
+        // Chép toàn bộ ký tự của ds[i] vào st
+        for (int j = 0; ds[i][j] != '\0'; j++) {
+            st[p++] = ds[i][j];
         }
-        st[p] = '\0';
+    }
+    st[p] = '\0';
 }
